@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReachOut: cold emails to Indian startup founders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--surface:#fff;--ink:#14202e;--muted:#5b6778;--line:#d5dbe5;--accent:#2f35c9;--accent-ink:#fff;--mark:#f6b800;--ok:#13795b;--warn:#b4442f;
+--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Newsreader",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1520;--surface:#18202e;--ink:#e8edf5;--muted:#93a0b4;--line:#2a3547;--accent:#8c92ff;--accent-ink:#0f1520;--mark:#f6b800;--ok:#4cc9a0;--warn:#ff8b73}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 var(--body)}
+h1,h2,h3,button,label,.tab,.chip,input,select{font-family:var(--head)}
+header{max-width:980px;margin:0 auto;padding:28px 20px 8px}
+header h1{font-size:clamp(34px,6vw,58px);line-height:1;margin:0 0 10px;font-weight:800;letter-spacing:-.03em}
+header h1 mark{background:var(--mark);color:#14202e;padding:0 .18em;border-radius:3px}
+header p{margin:0;color:var(--muted);max-width:60ch}
+nav{max-width:980px;margin:18px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:22px 20px 80px}
+section[hidden]{display:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px var(--head)}
+textarea{font:17px/1.5 var(--body);min-height:170px;resize:vertical}
+small,.muted{color:var(--muted);font-size:14px}
+button.p{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:11px 18px;font-weight:600;font-size:15px;cursor:pointer}
+button.s{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 13px;font-weight:600;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}
+.person{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.person:first-child{border-top:0}
+.score{font:800 30px var(--head);letter-spacing:-.03em}.score small{display:block;font-weight:400;font-size:12px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:4px}.bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.person h3{margin:0;font-size:19px}.person p{margin:2px 0 8px;color:var(--muted);font-size:16px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:0 6px 6px 0}
+.chip.hot{background:var(--mark);color:#14202e;border-color:var(--mark)}
+.mail{border-top:1px solid var(--line);padding:16px 0}.mail:first-child{border-top:0}
+.mail input{margin-bottom:8px;font-weight:600}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:#0008}
+table{width:100%;border-collapse:collapse;font-size:16px}th{font:600 13px var(--head);text-align:left;color:var(--muted);padding:6px 8px}td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+.status{font:600 13px var(--head);padding:3px 9px;border-radius:99px;background:var(--bg)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;font:600 15px var(--head);max-width:90vw}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+@media(prefers-reduced-motion:no-preference){.toast{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Reach the founders you'd <mark>work for</mark></h1>
+  <p id="meta">Add your background, get a ranked list of Indian startup founders, review a personal email for each, and track what happens. Nothing here emails a founder: test sends go only to you.</p>
+</header>
+<nav role="tablist">
+  <button class="tab" role="tab" data-t="bg" aria-selected="true">Your background</button>
+  <button class="tab" role="tab" data-t="people" aria-selected="false">People</button>
+  <button class="tab" role="tab" data-t="mail" aria-selected="false">Emails</button>
+  <button class="tab" role="tab" data-t="track" aria-selected="false">Tracker</button>
+</nav>
+<main>
+<section id="bg">
+  <div class="panel">
+    <div class="grid">
+      <div><label for="file">Upload your CV (PDF, DOCX or TXT)</label><input id="file" type="file" accept=".pdf,.docx,.txt"></div>
+      <div><label for="paste">Or paste your CV or a short bio</label><textarea id="paste" style="min-height:70px" placeholder="Paste text here"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="p" id="parse">Extract my details</button><button class="s" id="demo">Use a sample profile</button></div>
+  </div>
+  <div class="panel" id="form" hidden>
+    <p class="muted" style="margin-top:0">Check what we found. Everything below is editable, and emails use only these facts. Separate items with commas.</p>
+    <div class="grid">
+      <div><label for="f_name">Your name</label><input id="f_name"></div>
+      <div><label for="f_email">Your email (test sends go here)</label><input id="f_email" type="email"></div>
+      <div><label for="f_education">Education</label><input id="f_education" placeholder="IIT Bombay, BTECH"></div>
+      <div><label for="f_companies">Past companies</label><input id="f_companies"></div>
+      <div><label for="f_skills">Skills</label><input id="f_skills"></div>
+      <div><label for="f_interests">Interests (fintech, ai, edtech, devtools…)</label><input id="f_interests"></div>
+      <div><label for="f_cities">Preferred cities</label><input id="f_cities"></div>
+      <div><label for="f_goal">What you're looking for</label><input id="f_goal"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="p" id="find">Find the right people</button></div>
+  </div>
+</section>
+
+<section id="people" hidden><div id="plist" class="panel"></div>
+  <div class="row"><button class="p" id="draftsel">Draft emails for selected</button><small id="selcount">0 selected</small></div></section>
+<section id="mail" hidden><div id="mlist" class="panel"></div></section>
+<section id="track" hidden><div id="tlist" class="panel"></div></section>
+</main>
+
+<dialog id="dlg"><div id="dbody"></div><div class="row" style="margin-top:16px"><button class="s" id="dclose">Close</button></div></dialog>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const split=v=>v.split(",").map(x=>x.trim()).filter(Boolean);
+let profile=JSON.parse(localStorage.getItem("ro_profile")||"null"), results=[], selected=new Set(), drafts={}, STATUSES=[];
+const FIELDS=["education","companies","skills","interests","cities"];
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+async function api(url,opt){const r=await fetch(url,opt);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||"Something went wrong");return j}
+function tab(n){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===n));["bg","people","mail","track"].forEach(i=>$("#"+i).hidden=i!==n);if(n==="track")loadTrack()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+function fillForm(p){profile=p;$("#form").hidden=false;$("#f_name").value=p.name||"";$("#f_email").value=p.email||"";
+ [...FIELDS].forEach(k=>$("#f_"+k).value=[...(p[k]||[]),...(k==="education"?(p.degrees||[]):[])].join(", "));$("#f_goal").value=p.goal||""}
+function readForm(){const p={name:$("#f_name").value.trim(),email:$("#f_email").value.trim(),goal:$("#f_goal").value.trim()||"Internship"};
+ FIELDS.forEach(k=>p[k]=split($("#f_"+k).value));p.degrees=[];profile=p;localStorage.setItem("ro_profile",JSON.stringify(p));return p}
+
+$("#parse").onclick=async()=>{const fd=new FormData(),f=$("#file").files[0];if(f)fd.append("file",f);fd.append("text",$("#paste").value);
+ $("#parse").disabled=true;try{fillForm(await api("/api/profile/parse",{method:"POST",body:fd}))}catch(e){toast(e.message)}$("#parse").disabled=false};
+$("#demo").onclick=()=>fillForm({
+    name:"Asha Rao",
+    email:"",
+    education:["IIT Madras","BTECH"],
+    companies:[],
+    skills:["python","react","backend","ml"],
+    interests:["fintech","ai"],
+    cities:["Bengaluru"],
+    goal:"Software engineering internship"
+});
+$("#find").onclick=async()=>{const p=readForm();$("#find").disabled=true;
+ try{results=await api("/api/match",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile:p,limit:20})});selected=new Set();renderPeople();tab("people")}
+ catch(e){toast(e.message)}$("#find").disabled=false};
+
+function renderPeople(){const el=$("#plist");
+ if(!results.length){el.innerHTML='<div class="empty">No matches yet. Add a few skills or interests in step 1, such as fintech or python.</div>';return}
+ el.innerHTML=results.map((r,i)=>`<div class="person">
+  <div class="score">${r.score}<small>of 100</small><div class="bar"><i style="width:${r.score}%"></i></div></div>
+  <div><h3>${esc(r.founder)}</h3><p>${esc(r.role)}, ${esc(r.startup.name)} · ${esc(r.startup.city)}</p>
+   ${r.reasons.map(x=>`<span class="chip ${x.startsWith("Shared")?"hot":""}">${esc(x)}</span>`).join("")}</div>
+  <div class="row"><button class="s" data-v="${r.pid}">View profile</button><label class="row" style="margin:0"><input type="checkbox" style="width:auto" data-s="${r.pid}" ${selected.has(r.pid)?"checked":""}> Select</label></div></div>`).join("");
+ el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>openProfile(b.dataset.v));
+ el.querySelectorAll("[data-s]").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.s):selected.delete(c.dataset.s);$("#selcount").textContent=selected.size+" selected"})}
+
+async function openProfile(pid){const [p,e]=await Promise.all([api("/api/person/"+pid),api("/api/emails/"+pid)]);
+ const cands=e.candidates.slice(0,4).map(c=>`<li>${esc(c.email)} <small>(${Math.round(c.prior*100)}% typical)</small></li>`).join("");
+ $("#dbody").innerHTML=`<h2 style="margin:0">${esc(p.founder)}</h2><p class="muted" style="margin:2px 0 12px">${esc(p.role)}, ${esc(p.startup.name)}${p.cofounders.length?" · with "+esc(p.cofounders.join(", ")):""}</p>
+  <p>${esc(p.startup.name)} ${esc(p.startup.what.charAt(0).toLowerCase()+p.startup.what.slice(1))}. Based in ${esc(p.startup.city)}.</p>
+  ${p.startup.founder_note?`<p><b>Background:</b> ${esc(p.startup.founder_note)}.</p>`:'<p class="muted">No verified background notes in our dataset yet.</p>'}
+  <p><b>Why work there:</b> ${esc(p.startup.why_work)}.</p>
+  <p>${p.startup.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</p>
+  <h3 style="margin-bottom:4px">Likely email</h3>
+  ${e.mx?`<ul style="margin:0;padding-left:20px">${cands}</ul><small>Guessed from common patterns. Mail server found at ${esc(e.mx)}. Not verified: confirm before any real outreach.</small>`:`<small class="warn">Couldn't find a mail server for ${esc(p.startup.domain)}.</small>`}`;
+ $("#dlg").showModal()}
+$("#dclose").onclick=()=>$("#dlg").close();
+
+$("#draftsel").onclick=async()=>{if(!selected.size)return toast("Select at least one person first.");const p=readForm();$("#draftsel").disabled=true;
+ try{for(const pid of selected){drafts[pid]=await api("/api/draft",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile:p,pid})})}
+ renderMail();tab("mail")}catch(e){toast(e.message)}$("#draftsel").disabled=false};
+
+function renderMail(){const ids=Object.keys(drafts),el=$("#mlist");
+ if(!ids.length){el.innerHTML='<div class="empty">No drafts yet. Select people in the People tab.</div>';return}
+ el.innerHTML=ids.map(pid=>{const r=results.find(x=>x.pid===pid),d=drafts[pid];return `<div class="mail" data-p="${pid}">
+  <div class="row"><h3 style="margin:0">To: ${esc(r?r.founder:pid)}, ${esc(r?r.startup.name:"")}</h3>${d.polished?'<span class="chip">Polished locally</span>':""}</div>
+  <p class="muted" style="margin:2px 0 8px">Review before sending. Every fact comes from your profile or our dataset.</p>
+  <input value="${esc(d.subject)}" aria-label="Subject"><textarea aria-label="Email body">${esc(d.body)}</textarea>
+  <div class="row"><button class="p" data-send="${pid}">Send test to myself</button><button class="s" data-re="${pid}">Redraft</button></div></div>`}).join("");
+ el.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const w=b.closest(".mail"),pid=b.dataset.send;
+  try{const j=await api("/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pid,subject:w.querySelector("input").value,body:w.querySelector("textarea").value,my_email:profile?.email||""})});toast(j.message)}catch(e){toast(e.message)}});
+ el.querySelectorAll("[data-re]").forEach(b=>b.onclick=async()=>{const pid=b.dataset.re;drafts[pid]=await api("/api/draft",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile:readForm(),pid})});renderMail()})}
+
+async function loadTrack(){const rows=await api("/api/outreach"),el=$("#tlist");
+ if(!rows.length){el.innerHTML='<div class="empty">Nothing tracked yet. Drafted and test-sent emails appear here.</div>';return}
+ el.innerHTML=`<table><thead><tr><th>Founder</th><th>Company</th><th>Status</th><th>Note</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${esc(r.founder)}</td><td>${esc(r.company)}</td>
+ <td><select data-st="${r.pid}">${STATUSES.map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><input data-n="${r.pid}" value="${esc(r.note)}" placeholder="e.g. followed up on LinkedIn"></td></tr>`).join("")+"</tbody></table>";
+ const upd=async pid=>{await api(`/api/outreach/${pid}/status`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:el.querySelector(`[data-st="${pid}"]`).value,note:el.querySelector(`[data-n="${pid}"]`).value})});toast("Saved")};
+ el.querySelectorAll("select,input").forEach(x=>x.onchange=()=>upd(x.dataset.st||x.dataset.n))}
+
+(async()=>{const m=await api("/api/meta");STATUSES=m.statuses;$("#meta").textContent=`${m.startups} startups, ${m.people} founders. Add your background, get a ranked list, review a personal email for each, and track the results. Test sends go only to you.`;if(profile)fillForm(profile)})();
+</script>
+</body>
+</html>

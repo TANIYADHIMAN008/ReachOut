@@ -1,0 +1,31 @@
+id,name,domain,sector,tags,city,what,founders,founder_note,why_work
+razorpay,Razorpay,razorpay.com,fintech,fintech|payments|backend|api|python|java,Bengaluru,Payments and banking stack for Indian businesses,Harshil Mathur|Shashank Kumar,Both founders studied at IIT Roorkee,Hard infra problems at India payments scale
+zerodha,Zerodha,zerodha.com,fintech,fintech|trading|backend|go|python|frontend,Bengaluru,Discount stockbroker that builds its tech in-house,Nithin Kamath,Started out as a trader before founding Zerodha,Small in-house engineering culture
+cred,CRED,cred.club,fintech,fintech|payments|mobile|android|backend|design,Bengaluru,Credit card payments and rewards app,Kunal Shah,Earlier founded FreeCharge,Design-led consumer fintech
+zepto,Zepto,zeptonow.com,commerce,commerce|logistics|mobile|backend|ml|data,Mumbai,Ten-minute grocery delivery,Aadit Palicha|Kaivalya Vohra,Both were students at Stanford before founding Zepto,Fast-moving ops-heavy consumer product
+meesho,Meesho,meesho.com,commerce,commerce|mobile|ml|backend|data|android,Bengaluru,Marketplace that helps small sellers and resellers,Vidit Aatrey|Sanjeev Barnwal,Both founders are IIT Delhi alumni,Large-scale consumer commerce for Bharat
+groww,Groww,groww.in,fintech,fintech|investing|mobile|backend|android|react,Bengaluru,Investing platform for stocks and mutual funds,Lalit Keshre|Harsh Jain,Founders previously worked at Flipkart,Product-first fintech with a big retail user base
+postman,Postman,postman.com,devtools,devtools|api|saas|javascript|react|backend|node,Bengaluru,API development and testing platform,Abhinav Asthana,,Builds for developers worldwide from India
+sarvam,Sarvam AI,sarvam.ai,ai,ai|llm|nlp|ml|python|speech,Bengaluru,Foundation models and AI products for Indian languages,Vivek Raghavan|Pratyush Kumar,,Frontier-style AI work focused on Indian languages
+krutrim,Krutrim,krutrim.com,ai,ai|llm|ml|python|cloud,Bengaluru,Indian AI models and cloud,Bhavish Aggarwal,Also founded Ola,Large AI build-out with a founder-led team
+unacademy,Unacademy,unacademy.com,edtech,edtech|mobile|backend|ml|react|video,Bengaluru,Online learning and test prep platform,Gaurav Munjal|Roman Saini|Hemesh Singh,Began as a YouTube channel,Consumer edtech with a live-class product
+physicswallah,PhysicsWallah,pw.live,edtech,edtech|mobile|backend|video|react,Noida,Learning platform that began on YouTube,Alakh Pandey|Prateek Maheshwari,Began as a YouTube channel,Affordable edtech at huge scale
+cultfit,Cult.fit,cult.fit,health,health|fitness|consumer|mobile|backend|ml,Bengaluru,Fitness and wellness platform,Mukesh Bansal|Ankit Nagori,Mukesh Bansal earlier co-founded Myntra,Consumer health with online and offline products
+licious,Licious,licious.in,d2c,d2c|commerce|supplychain|data|backend,Bengaluru,Online meat and seafood brand,Abhay Hanjura|Vivek Gupta,,Supply chain plus consumer brand
+swiggy,Swiggy,swiggy.com,commerce,commerce|logistics|mobile|ml|backend|data,Bengaluru,Food and grocery delivery,Sriharsha Majety|Nandan Reddy|Rahul Jaimini,,Real-time logistics and marketplace problems
+jar,Jar,myjar.app,fintech,fintech|mobile|consumer|android|backend,Bengaluru,Micro-savings app,Nishchay AG|Misbah Ashraf,,Mobile-first savings product
+rapido,Rapido,rapido.bike,mobility,mobility|logistics|mobile|backend|ml,Bengaluru,Bike taxi and mobility app,Aravind Sanka|Pavan Guntupalli|Rishikesh SR,,Mobility marketplace with strong unit economics focus
+darwinbox,Darwinbox,darwinbox.com,hrtech,hrtech|saas|backend|java|hiring,Hyderabad,Cloud HR platform,Jayant Paleti|Chaitanya Peddi|Rohit Chennamaneni,,Same space as hiring and careers
+chargebee,Chargebee,chargebee.com,saas,saas|fintech|backend|ruby|billing,Chennai,Subscription billing platform,Krish Subramanian|Rajaraman Santhanam,,Global SaaS built from India
+clevertap,CleverTap,clevertap.com,saas,saas|data|analytics|backend|mobile,Mumbai,Customer engagement platform,Anand Jain|Suresh Kondamudi|Sunil Thomas,,Data-heavy SaaS with mobile focus
+hasura,Hasura,hasura.io,devtools,devtools|graphql|backend|api|haskell,Bengaluru,Data access and GraphQL engine,Tanmai Gopal|Rajoshi Ghosh,,Open-source developer tooling
+atlan,Atlan,atlan.com,data,data|saas|backend|react|python,Delhi NCR,Data collaboration platform,Prukalpa Sankar|Varun Banka,,Modern data-stack product company
+yellowai,Yellow.ai,yellow.ai,ai,ai|nlp|saas|chatbot|backend,Bengaluru,Conversational AI for customer service,Raghu Ravinutala|Jaya Kishore Reddy|Rashid Khan,,Applied NLP in production
+ather,Ather Energy,atherenergy.com,ev,ev|hardware|embedded|iot|climate|mobile,Bengaluru,Electric scooters and charging network,Tarun Mehta|Swapnil Jain,Both founders are IIT Madras alumni,Hardware plus software in climate tech
+pocketfm,Pocket FM,pocketfm.com,media,media|audio|mobile|ml|consumer|backend,Bengaluru,Audio series platform,Rohan Nayak|Prateek Dixit|Nishanth KS,,Consumer content with recommendation problems
+khatabook,Khatabook,khatabook.com,fintech,fintech|mobile|android|backend|smb,Bengaluru,Digital ledger app for small businesses,Ravish Naresh|Dhanesh Kumar,,Tools for Indian small businesses
+open,Open,open.money,fintech,fintech|banking|saas|backend|smb,Bengaluru,Business banking platform,Anish Achuthan|Ajeesh Achuthan|Deena Jacob,,Fintech infrastructure for startups and SMBs
+setu,Setu,setu.co,fintech,fintech|api|backend|payments|devtools,Bengaluru,Financial APIs and infrastructure,Sahil Kini|Nikhil Kumar,,API-first fintech
+juspay,Juspay,juspay.in,fintech,fintech|payments|haskell|backend|functional,Bengaluru,Payments orchestration platform,Vimal Kumar|Sheetal Lalwani,,Known for functional programming in production
+mamaearth,Mamaearth (Honasa),mamaearth.in,d2c,d2c|commerce|consumer|brand|data,Delhi NCR,Beauty and personal care brand,Varun Alagh|Ghazal Alagh,,D2C brand building with data
+lenskart,Lenskart,lenskart.com,d2c,d2c|commerce|retail|hardware|ml|backend,Delhi NCR,Eyewear brand with online and retail stores,Peyush Bansal|Amit Chaudhary|Sumeet Kapahi,,Omnichannel retail and tech
