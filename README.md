@@ -1,283 +1,270 @@
-# ReachOut – Founder Discovery & Cold Email Outreach
+# 💰 Expense Tracker – Full Stack Application
 
-ReachOut is a web application built for discovering relevant founders at Indian startups, ranking them based on a candidate's background, generating personalized cold-email drafts, and tracking outreach activity.
+A full-stack expense management application that allows users to securely register, log in, and manage their daily expenses. Users can track their spending, organize expenses by category, filter transactions, and view monthly spending summaries through an interactive dashboard.
 
-The project was developed for the Proofr Full-Stack Tech Internship assignment.
+**Key Principle:** Every user can securely manage and access only their own expense records.
 
-**Key principle:** ReachOut helps prepare and organize outreach. It does not automatically send emails to real startup founders.
+## 🚀 Features
 
-## Features
+### 🔐 Authentication & Security
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API endpoints.
+- User-specific expense access and ownership validation.
 
-- **CV and profile extraction:** Upload a PDF, DOCX, or TXT CV, or enter profile information manually.
-- **Editable profile:** Review and edit extracted skills, education, companies, interests, and preferred cities.
-- **Founder discovery:** Explore a custom dataset of 30 Indian startups and 65 founder records.
-- **Transparent matching:** Rank founders with a score from 0–100 and human-readable matching reasons.
-- **Founder profiles:** View startup information, founder background notes, and possible email patterns.
-- **Email discovery:** Generate candidate email addresses using common naming conventions and check domain MX records.
-- **Personalized email drafts:** Generate concise emails using the user's profile and relevant startup information.
-- **Optional AI polishing:** Use a local Ollama model to improve email wording.
-- **Outreach tracker:** Save outreach statuses and notes in SQLite.
-- **Safe test-email workflow:** Send test emails only to the user's own address when SMTP is configured. Otherwise, save them locally as `.eml` files without delivery.
+### 💸 Expense Management
+- Add, view, update, and delete expenses.
+- Store expense title, amount, category, date, and optional note.
+- Organize expenses using default categories.
+- Add custom expense categories.
 
-## Tech Stack
+### 📊 Dashboard & Reports
+- View total spending for the current month.
+- View category-wise spending totals.
+- Filter expenses by category.
+- Filter expenses by date range.
+- Visualize category-wise spending using a bar chart.
+- Export expense records as a CSV file.
+
+### 📚 API Documentation
+- RESTful APIs built using FastAPI.
+- Interactive Swagger documentation.
+- JWT-protected endpoints.
+
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Main application logic |
-| FastAPI | Backend and API endpoints |
-| Uvicorn | Application server |
-| HTML, CSS, JavaScript | Frontend |
-| SQLite | Outreach tracking |
-| CSV | Startup and founder dataset |
-| pypdf | PDF CV text extraction |
-| python-docx | DOCX CV text extraction |
-| dnspython | DNS and MX-record lookup |
-| Ollama (optional) | Local AI email polishing |
+| Python | Backend programming |
+| FastAPI | Backend framework and REST APIs |
+| PostgreSQL | Relational database |
+| SQLAlchemy | ORM and database operations |
+| Pydantic | Data validation and schemas |
+| JWT | Authentication and authorization |
+| bcrypt | Password hashing |
+| React.js | Frontend development |
+| Vite | Frontend development server |
+| React Router | Client-side routing |
+| Axios | API integration |
+| CSS | User interface styling |
+| Git & GitHub | Version control |
 
-The application does not require paid API keys for profile extraction, matching, or basic email generation.
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-ReachOut/
+expense-tracker/
 │
-├── app.py
-├── requirements.txt
-├── README.md
-├── Dockerfile
-├── .env.example
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   ├── security.py
+│   │   │   └── deps.py
+│   │   │
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   └── main.py
+│   │
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── main.jsx
+│   │   ├── styles.css
+│   │   └── utils.js
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── .gitignore
-│
-├── core/
-│   ├── __init__.py
-│   ├── profile.py
-│   ├── match.py
-│   ├── emailfind.py
-│   └── emailgen.py
-│
-├── data/
-│   └── startups.csv
-│
-├── scripts/
-│   └── find_emails.py
-│
-└── static/
-    └── index.html
+└── README.md
 ```
 
-The SQLite database and local test-email output are generated during application use and are not included in the repository.
+## ⚙️ Installation & Setup
 
-## Getting Started
+### Prerequisites
 
-### 1. Clone the repository
+Make sure the following are installed:
+
+- Python 3.10 or later
+- Node.js and npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/TANIYADHIMAN008/ReachOut.git
-cd ReachOut
+git clone https://github.com/TANIYADHIMAN008/expense-tracker.git
+cd expense-tracker
 ```
 
-### 2. Create a virtual environment
+### 2. Create the Database
 
-**Windows PowerShell:**
+Open PostgreSQL or pgAdmin and execute:
+
+```sql
+CREATE DATABASE expense_tracker;
+```
+
+### 3. Backend Setup
+
+Navigate to the backend directory:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+cd backend
 ```
 
-**Linux / macOS:**
+Create a virtual environment:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+python -m venv venv
 ```
 
-### 3. Install dependencies
+Activate the virtual environment on Windows:
 
-```bash
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Start the application
+Create a `.env` file from the example:
 
-```bash
-uvicorn app:app --reload
+```powershell
+Copy-Item .env.example .env
 ```
 
-### 5. Open ReachOut
+Configure the environment variables in `backend/.env`:
 
-Visit:
-
-```text
-http://127.0.0.1:8000
+```env
+DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@127.0.0.1:5432/expense_tracker
+SECRET_KEY=YOUR_SECRET_KEY
 ```
 
-You can use the sample profile or upload your own CV to explore the application.
+Replace the placeholders with your own PostgreSQL password and a securely generated secret key.
 
-## How It Works
+Start the backend server:
 
-### 1. Profile Extraction
-
-The profile module (`core/profile.py`) extracts text from supported CV formats and identifies information such as:
-
-- Skills
-- Educational institutions
-- Degrees
-- Companies and work experience
-- Interests
-- Email addresses
-- Cities
-
-The extraction process uses predefined keywords, aliases, and regular expressions. Extracted information can be edited before matching.
-
-### 2. Founder Matching
-
-The matching engine (`core/match.py`) compares the candidate's profile against founder records.
-
-The scoring system uses the following factors:
-
-| Matching factor | Points |
-|---|---:|
-| Shared education or company background | +35 each |
-| Related institute network | +12 |
-| Matching sector or interest | +30 |
-| Matching skills | +8 each, maximum four |
-| Preferred city | +10 |
-| Lead founder tie-breaker | +2 |
-
-The final score is capped at 100.
-
-Each match includes an explanation of the factors contributing to its score.
-
-The score is a rule-based relevance heuristic, not a probability of receiving a reply or interview.
-
-### 3. Email Discovery
-
-The email-finding module (`core/emailfind.py`) generates possible professional email addresses using common naming conventions, such as:
-
-- `firstname@domain.com`
-- `firstname.lastname@domain.com`
-- `firstnamelastname@domain.com`
-- `firstname + last initial`
-- `first initial + lastname`
-
-The module also performs DNS MX-record lookup to check whether a domain has mail-routing records.
-
-An optional SMTP recipient probe can inspect a mail server's response without sending an email. However, mail servers may block probes, accept all addresses, or return inconclusive responses.
-
-**Important:** A generated email pattern or successful MX lookup does not confirm that a mailbox exists. Email candidates are treated as unverified.
-
-### 4. Personalized Email Generation
-
-The email-generation module (`core/emailgen.py`) creates personalized drafts using:
-
-- Candidate background and skills
-- Founder name
-- Startup information
-- Relevant matching reasons
-- Available education and experience details
-
-An optional local Ollama integration can polish the wording. Basic validation checks are applied, and the original template is used as a fallback when polishing fails validation.
-
-The user reviews and edits the generated draft before using it.
-
-### 5. Outreach Tracking
-
-The application uses SQLite to store outreach records.
-
-Users can update statuses and add notes through the tracker interface. Changes persist after refreshing the application.
-
-### 6. Test Email Workflow
-
-The application supports testing the email workflow without contacting real founders.
-
-- When SMTP is configured, test emails are restricted to the user's own email address.
-- When SMTP is not configured, the application saves an `.eml` file in the local `outbox/` directory.
-- Saving an `.eml` file does not mean the email was delivered.
-
-## Email Discovery: Cost and Limitations
-
-The project uses free DNS-based checks and pattern generation.
-
-| Method | Approximate cost | Limitation |
-|---|---:|---|
-| Pattern generation | ₹0 | Generates possible addresses only |
-| DNS MX lookup | ₹0 | Confirms domain mail routing, not mailbox existence |
-| Optional SMTP probing | Infrastructure-dependent | Responses may be blocked or inconclusive |
-| Paid verification services | Depends on provider | Not used in this project |
-
-The current implementation does not use a paid email-verification API and does not claim verified founder mailboxes.
-
-Any infrastructure or third-party verification costs would depend on the provider, usage, and current pricing.
-
-## Running the Email Discovery Script
-
-The repository includes a helper script:
-
-```bash
-python scripts/find_emails.py
+```powershell
+uvicorn app.main:app --reload
 ```
 
-Review the script's options and output before running it. Generated email candidates should be treated as unverified.
+Backend URL: http://127.0.0.1:8000
 
-## Optional: Local AI Email Polishing
+Swagger API documentation: http://127.0.0.1:8000/docs
 
-ReachOut can optionally use Ollama for local email wording improvements.
+### 4. Frontend Setup
 
-For example:
+Open a new terminal from the project root and navigate to the frontend directory:
 
-```bash
-ollama pull llama3.2:3b
+```powershell
+cd frontend
 ```
 
-Configure the model using the environment variables supported by the application:
+Install dependencies:
 
-```text
-OLLAMA_MODEL=llama3.2:3b
+```powershell
+npm install
 ```
 
-Without Ollama, the basic template-based email generation continues to work.
+Start the frontend development server:
 
-## Security and Responsible Use
+```powershell
+npm run dev
+```
 
-- Do not commit real API keys, passwords, or `.env` files.
-- Use `.env.example` as a configuration reference.
-- Do not treat generated email candidates as verified addresses.
-- Review founder information and email drafts before use.
-- Test emails are restricted to the user's own address.
-- Do not send unsolicited messages to real founders without appropriate consent and compliance with applicable laws and provider policies.
+Frontend URL: http://localhost:5173
 
-## Limitations
+## 🔗 API Endpoints
 
-- The dataset is small and manually assembled.
-- Founder information does not currently include source URLs or verification timestamps for every record.
-- CV extraction is rule-based and may miss information in unusual document formats.
-- Matching scores are heuristic and not statistically calibrated.
-- Email patterns and MX records cannot establish mailbox existence.
-- SMTP probing may return unreliable or inconclusive results.
-- Optional AI polishing can still produce unsuitable wording.
-- The current application is a single-user prototype without authentication.
-- Outreach tracking is manually updated.
+All expense and category endpoints require JWT authentication.
 
-## Future Improvements
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/api/auth/register` | Register a new user | No |
+| POST | `/api/auth/login` | User login and JWT generation | No |
+| GET | `/api/categories` | Get available categories | Yes |
+| POST | `/api/categories` | Create a category | Yes |
+| POST | `/api/expenses` | Create an expense | Yes |
+| GET | `/api/expenses` | Retrieve user expenses | Yes |
+| PUT | `/api/expenses/{id}` | Update an expense | Yes |
+| DELETE | `/api/expenses/{id}` | Delete an expense | Yes |
+| GET | `/api/expenses/summary` | Monthly spending summary | Yes |
+| GET | `/api/expenses/export` | Export expenses as CSV | Yes |
 
-Potential improvements include:
+### Authentication
 
-1. Add source URLs and last-verified dates to startup and founder records.
-2. Expand the Indian startup and founder dataset.
-3. Improve CV extraction for more document formats and layouts.
-4. Introduce stronger email verification through an appropriate provider.
-5. Add shared-connection discovery for warm introductions.
-6. Include startup funding and hiring signals.
-7. Add reply detection and follow-up reminders.
-8. Introduce authentication, PostgreSQL, background jobs, and production deployment infrastructure.
-9. Explore embeddings-based matching while preserving explainable matching reasons.
+After login, include the returned JWT token in the request header:
 
-## Assignment Context
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
 
-**Project:** ReachOut  
-**Assignment:** Proofr Full-Stack Tech Internship  
-**Developer:** Taniya Dhiman  
-**GitHub:** https://github.com/TANIYADHIMAN008/ReachOut
+### Expense Filtering
 
-ReachOut demonstrates an end-to-end workflow for founder discovery, profile-based matching, email candidate generation, personalized outreach drafting, and outreach tracking using a lightweight Python-based stack.
+The expense listing endpoint supports:
+
+- `category_id` – Filter by expense category.
+- `from` – Filter from a start date.
+- `to` – Filter up to an end date.
+
+Example:
+
+```http
+GET /api/expenses?category_id=1&from=2026-12-01&to=2026-12-31
+```
+
+## 🧪 Testing
+
+The following application workflows have been tested:
+
+- User registration and login.
+- Password-based authentication.
+- Protected API access.
+- Expense creation, retrieval, updating, and deletion.
+- Category-based filtering.
+- Date-range filtering.
+- Monthly and category-wise spending summaries.
+- CSV export.
+- User data isolation between different accounts.
+- Frontend and backend integration.
+
+## 📄 Application Screenshots & Testing Evidence
+
+A detailed PDF containing screenshots of the application and its tested features, including authentication, expense management, filtering, dashboard summaries, user data isolation, and CSV export.
+
+**[📎 View Complete Application Screenshots & Testing Evidence (PDF)](https://drive.google.com/file/d/1DG36lTM1MrtdEMVFehbdKTIW2Dzn7M9U/view?usp=sharing)**
+
+## 🔒 Security Considerations
+
+- Passwords are stored as bcrypt hashes.
+- JWT authentication protects private endpoints.
+- Expense operations validate user ownership.
+- Database credentials and secret keys are stored in environment variables.
+- Environment files are excluded from version control using `.gitignore`.
+
+**Important:** Never upload actual `.env` files, database passwords, JWT tokens, or secret keys to GitHub.
+
+## 👩‍💻 Author
+
+**Taniya Dhiman**
+
+- GitHub Profile: [TANIYADHIMAN008](https://github.com/TANIYADHIMAN008)
+- Project Repository: [Expense Tracker](https://github.com/TANIYADHIMAN008/expense-tracker)
+
+---
+
+*Developed as a full-stack project to demonstrate practical skills in backend development, REST API design, database management, authentication, and frontend development.*
